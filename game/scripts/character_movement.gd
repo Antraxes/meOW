@@ -1,15 +1,13 @@
 extends CharacterBody2D
 
 const grid_size: int = 10;
-const tile_size = 32;
+const tile_size: int = 32;
 
 func _ready() -> void: # runs once at startup
 	
-	
-	
 	# randomly generate position on board
-	var x_pos = 16 + (tile_size * randi_range(1, grid_size - 1)); # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
-	var y_pos = 16 + (tile_size * randi_range(1, grid_size - 1));
+	var x_pos: int = 16 + (tile_size * randi_range(1, grid_size - 1)); # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
+	var y_pos: int = 16 + (tile_size * randi_range(1, grid_size - 1));
 	var starting_pos: Vector2 = Vector2(x_pos, y_pos);
 	position = starting_pos; # position is an inbuilt variable of type Vector2
 	
