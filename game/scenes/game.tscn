@@ -1,0 +1,99 @@
+[gd_scene format=4 uid="uid://dfvd4ao36sam8"]
+
+[ext_resource type="Texture2D" uid="uid://clprjwnwwoib1" path="res://assets/tilemap/pixel-cyberpunk-interior.png" id="1_vv3et"]
+[ext_resource type="Script" uid="uid://1oc4jo6dekyi" path="res://game/scripts/character_movement.gd" id="2_wowgv"]
+[ext_resource type="Texture2D" uid="uid://daycfao0610dr" path="res://assets/character/AnimationSheet.png" id="3_ykdcs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
+texture = ExtResource("1_vv3et")
+0:4/size_in_atlas = Vector2i(2, 2)
+0:4/0 = 0
+2:4/size_in_atlas = Vector2i(2, 2)
+2:4/0 = 0
+4:4/size_in_atlas = Vector2i(2, 2)
+4:4/0 = 0
+6:4/size_in_atlas = Vector2i(4, 4)
+6:4/0 = 0
+0:6/size_in_atlas = Vector2i(2, 2)
+0:6/0 = 0
+2:6/size_in_atlas = Vector2i(2, 2)
+2:6/0 = 0
+4:6/size_in_atlas = Vector2i(2, 2)
+4:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_vw8l5"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_e2o6t")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dakft"]
+atlas = ExtResource("3_ykdcs")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5opy"]
+atlas = ExtResource("3_ykdcs")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y36n6"]
+atlas = ExtResource("3_ykdcs")
+region = Rect2(96, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8g03"]
+atlas = ExtResource("3_ykdcs")
+region = Rect2(120, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8tme"]
+atlas = ExtResource("3_ykdcs")
+region = Rect2(144, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vho3"]
+atlas = ExtResource("3_ykdcs")
+region = Rect2(168, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vasa2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dakft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5opy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y36n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8g03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8tme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vho3")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 8.0
+}]
+
+[node name="Game" type="Node2D" unique_id=1073428673]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=824536024]
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAQAAAABAAAAAAACAAQAAAACAAAAAAACAAQAAAADAAAAAAACAAQAAAAEAAAAAAACAAQAAAAFAAAAAAACAAQAAAAGAAAAAAACAAQAAAAHAAAAAAACAAQAAAAIAAAAAAACAAQAAAAJAAAAAAACAAQAAAAJAAEAAAACAAQAAAAIAAEAAAACAAQAAAAHAAEAAAACAAQAAAAGAAEAAAACAAQAAAAFAAEAAAACAAQAAAAEAAEAAAACAAQAAAADAAEAAAACAAQAAAACAAEAAAACAAQAAAABAAEAAAACAAQAAAAAAAEAAAACAAQAAAAAAAIAAAACAAQAAAABAAIAAAACAAQAAAACAAIAAAACAAQAAAADAAIAAAACAAQAAAAEAAIAAAACAAQAAAAFAAIAAAACAAQAAAAGAAIAAAACAAQAAAAHAAIAAAACAAQAAAAIAAIAAAACAAQAAAAJAAIAAAACAAQAAAAJAAMAAAACAAQAAAAIAAMAAAACAAQAAAAHAAMAAAACAAQAAAAGAAMAAAACAAQAAAAFAAMAAAACAAQAAAAEAAMAAAACAAQAAAADAAMAAAACAAQAAAACAAMAAAACAAQAAAABAAMAAAACAAQAAAAAAAMAAAACAAQAAAAAAAQAAAACAAQAAAABAAQAAAACAAQAAAACAAQAAAACAAQAAAADAAQAAAACAAQAAAAEAAQAAAACAAQAAAAFAAQAAAACAAQAAAAGAAQAAAACAAQAAAAHAAQAAAACAAQAAAAIAAQAAAACAAQAAAAJAAQAAAACAAQAAAAJAAUAAAACAAQAAAAIAAUAAAACAAQAAAAHAAYAAAACAAQAAAAGAAYAAAACAAQAAAAFAAYAAAACAAQAAAAFAAUAAAACAAQAAAAEAAUAAAACAAQAAAADAAUAAAACAAQAAAADAAYAAAACAAQAAAACAAYAAAACAAQAAAABAAYAAAACAAQAAAAAAAYAAAACAAQAAAAAAAUAAAACAAQAAAABAAUAAAACAAQAAAACAAUAAAACAAQAAAAGAAUAAAACAAQAAAAHAAUAAAACAAQAAAAEAAYAAAACAAQAAAAIAAYAAAACAAQAAAAJAAYAAAACAAQAAAAJAAkAAAACAAQAAAAIAAkAAAACAAQAAAAHAAkAAAACAAQAAAAGAAkAAAACAAQAAAAFAAkAAAACAAQAAAAEAAkAAAACAAQAAAADAAkAAAACAAQAAAACAAkAAAACAAQAAAABAAkAAAACAAQAAAAAAAkAAAACAAQAAAAAAAgAAAACAAQAAAAAAAcAAAACAAQAAAABAAcAAAACAAQAAAACAAcAAAACAAQAAAADAAcAAAACAAQAAAAEAAcAAAACAAQAAAAFAAcAAAACAAQAAAAGAAcAAAACAAQAAAAHAAcAAAACAAQAAAAIAAcAAAACAAQAAAAJAAcAAAACAAQAAAAJAAgAAAACAAQAAAAIAAgAAAACAAQAAAAHAAgAAAACAAQAAAAGAAgAAAACAAQAAAAFAAgAAAACAAQAAAAEAAgAAAACAAQAAAADAAgAAAACAAQAAAACAAgAAAACAAQAAAABAAgAAAACAAQAAAA=")
+tile_set = SubResource("TileSet_vw8l5")
+
+[node name="Character" type="CharacterBody2D" parent="." unique_id=1144885531]
+position = Vector2(16, 16)
+script = ExtResource("2_wowgv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Character" unique_id=1455229121]
+texture_filter = 1
+position = Vector2(0, -4.85)
+scale = Vector2(1.255, 1.255)
+sprite_frames = SubResource("SpriteFrames_vasa2")
+animation = &"idle"
+frame_progress = 0.3143895

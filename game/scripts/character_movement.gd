@@ -1,0 +1,37 @@
+extends CharacterBody2D
+
+const grid_size: int = 10;
+const tile_size = 32;
+
+func _ready() -> void: # runs once at startup
+	
+	
+	
+	# randomly generate position on board
+	var x_pos = 16 + (tile_size * randi_range(1, grid_size - 1)); # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
+	var y_pos = 16 + (tile_size * randi_range(1, grid_size - 1));
+	var starting_pos: Vector2 = Vector2(x_pos, y_pos);
+	position = starting_pos; # position is an inbuilt variable of type Vector2
+	
+	$AnimatedSprite2D.play("idle");
+func _physics_process(delta: float) -> void: # loops code within at a fixed interval as game is running, default is 60fps
+	player_key_press();
+
+func player_key_press() -> void:
+	
+	# changed Input.is_action_just_released to Input.is_action_just_pressed as it initially felt like there was input delay until the change
+	# move_up, move_down, move_left, move_right keys are setup in Input Map in Project Settings
+	
+	# this works, but movement is abrupt and quick. Research how to use tweens to move smoothly from one tile to another, and also add the running animation when moving.
+	if Input.is_action_just_pressed("move_up"):
+		# change y pos (y decreases upward)
+		position.y -= tile_size;
+	elif Input.is_action_just_pressed("move_down"):
+		# change y pos (y increases downward)
+		position.y += tile_size;
+	elif Input.is_action_just_pressed("move_left"):
+		# change x pos (x decreases left)
+		position.x -= tile_size;
+	elif Input.is_action_just_pressed("move_right"):
+		# change x pos (x increases right)
+		position.x += tile_size;
