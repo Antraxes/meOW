@@ -1,13 +1,11 @@
 extends CharacterBody2D
 
-const grid_size: int = 10
-const tile_size: int = 32
 var frame_counter: int = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# randomly generate position on board
-	var x_pos: int = 16 + (tile_size * randi_range(1, grid_size - 1)) # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
-	var y_pos: int = 16 + (tile_size * randi_range(1, grid_size - 1))
+	var x_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1)) # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
+	var y_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1))
 	var starting_pos: Vector2 = Vector2(x_pos, y_pos)
 	position = starting_pos # position is an inbuilt variable of type Vector2
 	$AnimatedSprite2D.play("idle")
@@ -31,22 +29,22 @@ func cat_movement() -> void:
 	# 0 is left, 1 is up, 2 is right, 3 is down
 	match random_num:
 		0:
-			if position.x - tile_size < 0: # bounding
+			if position.x - GlobalConstants.TILE_SIZE < 0: # bounding
 				pass
 			else: 
-				position.x -= tile_size
+				position.x -= GlobalConstants.TILE_SIZE
 		1:
-			if position.y - tile_size < 0:
+			if position.y - GlobalConstants.TILE_SIZE < 0:
 				pass
 			else:
-				position.y -= tile_size
+				position.y -= GlobalConstants.TILE_SIZE
 		2:
-			if position.x + tile_size > grid_size * tile_size:
+			if position.x + GlobalConstants.TILE_SIZE > GlobalConstants.GRID_SIZE * GlobalConstants.TILE_SIZE:
 				pass
 			else:
-				position.x += tile_size
+				position.x += GlobalConstants.TILE_SIZE
 		3:
-			if position.y + tile_size > grid_size * tile_size:
+			if position.y + GlobalConstants.TILE_SIZE > GlobalConstants.GRID_SIZE * GlobalConstants.TILE_SIZE:
 				pass
 			else:
-				position.y += tile_size
+				position.y += GlobalConstants.TILE_SIZE

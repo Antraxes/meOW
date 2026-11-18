@@ -1,15 +1,12 @@
 extends CharacterBody2D
 
-const grid_size: int = 10
-const tile_size: int = 32
-
 enum States {IDLE, WALKING}
 
 func _ready() -> void: # runs once at startup
 	
 	# randomly generate position on board
-	var x_pos: int = 16 + (tile_size * randi_range(1, grid_size - 1)) # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
-	var y_pos: int = 16 + (tile_size * randi_range(1, grid_size - 1))
+	var x_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1)) # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
+	var y_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1))
 	var starting_pos: Vector2 = Vector2(x_pos, y_pos)
 	position = starting_pos; # position is an inbuilt variable of type Vector2
 	
@@ -28,25 +25,25 @@ func player_key_press() -> void:
 	# this works, but movement is abrupt and quick. Research how to use tweens to move smoothly from one tile to another, and also add the running animation when moving.
 	if Input.is_action_just_pressed("move_up"):
 		# change y pos (y decreases upward)
-		if position.y - tile_size < 0: # bounding
+		if position.y - GlobalConstants.TILE_SIZE < 0: # bounding
 			pass
 		else: 
-			position.y -= tile_size
+			position.y -= GlobalConstants.TILE_SIZE
 	elif Input.is_action_just_pressed("move_down"):
 		# change y pos (y increases downward)
-		if position.y + tile_size > grid_size * tile_size:
+		if position.y + GlobalConstants.TILE_SIZE > GlobalConstants.GRID_SIZE * GlobalConstants.TILE_SIZE:
 			pass
 		else:
-			position.y += tile_size
+			position.y += GlobalConstants.TILE_SIZE
 	elif Input.is_action_just_pressed("move_left"):
 		# change x pos (x decreases left)
-		if position.x - tile_size < 0:
+		if position.x - GlobalConstants.TILE_SIZE < 0:
 			pass
 		else:
-			position.x -= tile_size
+			position.x -= GlobalConstants.TILE_SIZE
 	elif Input.is_action_just_pressed("move_right"):
 		# change x pos (x increases right)
-		if position.x + tile_size > grid_size * tile_size:
+		if position.x + GlobalConstants.TILE_SIZE > GlobalConstants.GRID_SIZE * GlobalConstants.TILE_SIZE:
 			pass
 		else:
-			position.x += tile_size
+			position.x += GlobalConstants.TILE_SIZE
