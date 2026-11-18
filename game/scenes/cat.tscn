@@ -81,3 +81,4 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_vw8l5")
 animation = &"idle"
 frame_progress = 0.14711359
+offset = Vector2(0, -2.665)
