@@ -3,5 +3,8 @@ Collaborative Project for HeatLabs
 
 tilemap found at https://livingtheindie.itch.io/pixel-cyberpunk-interior. Tile size is 32x32px
 
-character sprite found at https://penzilla.itch.io/protagonist-character Grid size dor spritesheet is 24x24px.
+character sprite found at https://penzilla.itch.io/protagonist-character Grid size for spritesheet is 24x24px.
 <img width="1920" height="1440" alt="image" src="https://github.com/user-attachments/assets/de9012f0-479d-480c-a8a8-d79e0837bf58" />
+
+kitty spritesheet found at https://caz-bee.itch.io/kitty grid size for spritesheet is 32x32px. 
+<img width="256" height="256" alt="kitty" src="https://github.com/user-attachments/assets/ab65854a-80fc-4470-89a7-4c6c563e6ed0" />
