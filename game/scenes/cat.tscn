@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://yxyy1kjtqmmo"]
+
+[ext_resource type="Script" uid="uid://dr1bekphc44dv" path="res://game/scripts/cat.gd" id="1_fc1su"]
+[ext_resource type="Texture2D" uid="uid://dwc8g3c0jsj32" path="res://assets/character/kitty.png" id="1_vvxpj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc1su"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkeqq"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5s6fj"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2thdc"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ig837"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rspoh"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bf28"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxjgr"]
+atlas = ExtResource("1_vvxpj")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vw8l5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fc1su")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkeqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5s6fj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2thdc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ig837")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rspoh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bf28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxjgr")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"walking",
+"speed": 5.0
+}]
+
+[node name="Cat" type="CharacterBody2D" unique_id=424331412]
+z_index = 10
+script = ExtResource("1_fc1su")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=585441894]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_vw8l5")
+animation = &"idle"
+frame_progress = 0.14711359
