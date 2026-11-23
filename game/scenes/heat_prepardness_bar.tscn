@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ckeewe68al0j8"]
+
+[ext_resource type="Script" uid="uid://dhcplfqflvnky" path="res://game/scripts/heat_prepardness_bar.gd" id="1_swhth"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vw8l5"]
+bg_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50ksn"]
+bg_color = Color(0.6467815, 0.3077062, 0.26314774, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="ProgressBar" type="ProgressBar" unique_id=1075236411]
+offset_right = 200.0
+offset_bottom = 10.0
+theme_override_styles/background = SubResource("StyleBoxFlat_vw8l5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_50ksn")
+value = 80.0
+show_percentage = false
+script = ExtResource("1_swhth")
