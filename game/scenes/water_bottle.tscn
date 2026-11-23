@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dtthykwakkd5h"]
+
+[ext_resource type="Texture2D" uid="uid://dm22tiqpbbm6q" path="res://assets/task items/Health potion.png" id="1_3mgfs"]
+[ext_resource type="Script" uid="uid://b2c10tdlwar78" path="res://game/scripts/interactables.gd" id="2_nx72k"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vw8l5"]
+radius = 11.0
+height = 28.0
+
+[node name="Water Bottle" type="Area2D" unique_id=178286810]
+script = ExtResource("2_nx72k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1480534541]
+texture_filter = 1
+texture = ExtResource("1_3mgfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1037068945]
+shape = SubResource("CapsuleShape2D_vw8l5")

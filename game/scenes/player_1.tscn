@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cf4b8dmcqdf0l"]
+
+[ext_resource type="Script" uid="uid://1oc4jo6dekyi" path="res://game/scripts/character_movement.gd" id="1_x7cmn"]
+[ext_resource type="Texture2D" uid="uid://daycfao0610dr" path="res://assets/character/AnimationSheet.png" id="2_xhn35"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dakft"]
+atlas = ExtResource("2_xhn35")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5opy"]
+atlas = ExtResource("2_xhn35")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y36n6"]
+atlas = ExtResource("2_xhn35")
+region = Rect2(96, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8g03"]
+atlas = ExtResource("2_xhn35")
+region = Rect2(120, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8tme"]
+atlas = ExtResource("2_xhn35")
+region = Rect2(144, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vho3"]
+atlas = ExtResource("2_xhn35")
+region = Rect2(168, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vasa2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dakft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5opy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y36n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8g03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8tme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vho3")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vw8l5"]
+radius = 8.0
+height = 26.0
+
+[node name="Player1" type="CharacterBody2D" unique_id=1120067669]
+script = ExtResource("1_x7cmn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1344472186]
+texture_filter = 1
+position = Vector2(0, -4.85)
+scale = Vector2(1.255, 1.255)
+sprite_frames = SubResource("SpriteFrames_vasa2")
+animation = &"idle"
+frame_progress = 0.3143895
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2107625272]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2073220130]
+shape = SubResource("CapsuleShape2D_vw8l5")

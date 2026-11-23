@@ -11,12 +11,12 @@ func _ready() -> void: # runs once at startup
 	position = starting_pos; # position is an inbuilt variable of type Vector2
 	
 	$AnimatedSprite2D.play("idle")
-func _physics_process(delta: float) -> void: # loops code within at a fixed interval as game is running, default is 60fps
+func _physics_process(_delta: float) -> void: # loops code within at a fixed interval as game is running, default is 60fps
 	player_key_press()
 
 func player_key_press() -> void:
 	# --------------TASKS------------------
-	# Add bounds to prevent movement outside viewport
+	# Add collision detection with interactables
 	# --------------TASKS------------------
 	
 	# changed Input.is_action_just_released to Input.is_action_just_pressed as it initially felt like there was input delay until the change
@@ -47,3 +47,6 @@ func player_key_press() -> void:
 			pass
 		else:
 			position.x += GlobalConstants.TILE_SIZE
+
+func check_player_collisions() -> void:
+	pass
