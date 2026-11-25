@@ -3,7 +3,7 @@ extends ProgressBar
 func _ready() -> void:
 	value = 0 # make bar 0% filled at game start
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("increase_meter"):
 		if value != 100:
 			value += 25

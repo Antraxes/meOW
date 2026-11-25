@@ -63,6 +63,7 @@ radius = 8.0
 height = 26.0
 
 [node name="Player1" type="CharacterBody2D" unique_id=1120067669]
+collision_mask = 2
 script = ExtResource("1_x7cmn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1344472186]
@@ -71,9 +72,6 @@ position = Vector2(0, -4.85)
 scale = Vector2(1.255, 1.255)
 sprite_frames = SubResource("SpriteFrames_vasa2")
 animation = &"idle"
-frame_progress = 0.3143895
 
-[node name="Area2D" type="Area2D" parent="." unique_id=2107625272]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2073220130]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2073220130]
 shape = SubResource("CapsuleShape2D_vw8l5")

@@ -1,3 +1,4 @@
+class_name interactable
 extends Area2D
 
 enum InteractableType { WATER_BOTTLE, PHARMACY, CAT }
