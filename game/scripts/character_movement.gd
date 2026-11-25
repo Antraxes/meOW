@@ -1,7 +1,11 @@
 extends CharacterBody2D
 
 enum States {IDLE, WALKING}
-
+#----------TODO-----------#
+# figure out how to differentiate between different players and assign them classes
+# could be based on enums and set a different enum value for each instatiated player?
+# make sure to remove player from loading scene and instead instatiate it like cats
+#-------------------------#
 func _ready() -> void: # runs once at startup
 	
 	# randomly generate position on board

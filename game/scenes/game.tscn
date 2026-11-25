@@ -16,6 +16,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(58.935, 0)
 
 [node name="TileMapLayer" parent="." unique_id=600805659 instance=ExtResource("3_gy5jl")]
+texture_filter = 1
 tile_map_data = PackedByteArray()
 script = ExtResource("4_l4dfk")
 
