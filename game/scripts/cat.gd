@@ -4,10 +4,8 @@ var frame_counter: int = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# randomly generate position on board
-	var x_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1)) # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
-	var y_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1))
-	var starting_pos: Vector2 = Vector2(x_pos, y_pos)
-	position = starting_pos # position is an inbuilt variable of type Vector2
+	# randomly generate position on board
+	HelperFunctions.randomly_spawn_scene(self)
 	$AnimatedSprite2D.play("idle")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://du6ucqee717m4"]
+
+[ext_resource type="FontFile" uid="uid://c5ddl1yll8m3b" path="res://assets/fonts/PressStart2P-Regular.ttf" id="1_fybxi"]
+[ext_resource type="Script" uid="uid://cm2gn7ady8s62" path="res://game/scenes/start_button.gd" id="2_gw611"]
+[ext_resource type="PackedScene" uid="uid://c3yumrsmeocjw" path="res://game/scenes/main_menu_music.tscn" id="3_unasj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6if87"]
+bg_color = Color(0.23031491, 0.23031494, 0.23031485, 1)
+shadow_color = Color(0.10747967, 0.10747974, 0.10747973, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(0, 1.24)
+anti_aliasing = false
+
+[node name="MainMenu" type="Control" unique_id=572649608]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Button" type="Button" parent="." unique_id=246310465]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.74194
+offset_top = -16.875
+offset_right = 79.74194
+offset_bottom = 16.875
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fybxi")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_6if87")
+text = "Start Game"
+script = ExtResource("2_gw611")
+
+[node name="MainMenuMusic" parent="." unique_id=1771623524 instance=ExtResource("3_unasj")]

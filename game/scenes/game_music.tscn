@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dvntpsl8kvsuq"]
+
+[ext_resource type="AudioStream" uid="uid://7i0ncbd2kqsk" path="res://assets/audio/regrowth wip.wav" id="1_57lrv"]
+
+[node name="GameMusic" type="AudioStreamPlayer" unique_id=1621195444]
+stream = ExtResource("1_57lrv")
+autoplay = true

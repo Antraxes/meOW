@@ -7,13 +7,7 @@ enum States {IDLE, WALKING}
 # make sure to remove player from loading scene and instead instatiate it like cats
 #-------------------------#
 func _ready() -> void: # runs once at startup
-	
-	# randomly generate position on board
-	var x_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1)) # grid size is minus one because we are calculating from first tile, there are only nine tiles left in either direction
-	var y_pos: int = 16 + (GlobalConstants.TILE_SIZE * randi_range(1, GlobalConstants.GRID_SIZE - 1))
-	var starting_pos: Vector2 = Vector2(x_pos, y_pos)
-	position = starting_pos; # position is an inbuilt variable of type Vector2
-	
+	HelperFunctions.randomly_spawn_scene(self)
 	$AnimatedSprite2D.play("idle")
 func _physics_process(_delta: float) -> void: # loops code within at a fixed interval as game is running, default is 60fps
 	player_key_press()

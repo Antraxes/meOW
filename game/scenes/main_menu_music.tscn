@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c3yumrsmeocjw"]
+
+[ext_resource type="AudioStream" uid="uid://coks6062sre8d" path="res://assets/audio/blossom.wav" id="1_qc03g"]
+
+[node name="MainMenuMusic" type="AudioStreamPlayer" unique_id=1771623524]
+stream = ExtResource("1_qc03g")
+autoplay = true

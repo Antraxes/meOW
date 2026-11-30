@@ -78,6 +78,7 @@ script = ExtResource("1_fc1su")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=585441894]
 texture_filter = 1
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_vw8l5")
 animation = &"idle"
 frame_progress = 0.14711359

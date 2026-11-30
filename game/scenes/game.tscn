@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://en5chd7fluum" path="res://game/scripts/tile_placement.gd" id="4_l4dfk"]
 [ext_resource type="PackedScene" uid="uid://cf4b8dmcqdf0l" path="res://game/scenes/player_1.tscn" id="4_ykdcs"]
 [ext_resource type="PackedScene" uid="uid://dtthykwakkd5h" path="res://game/scenes/water_bottle.tscn" id="6_gy5jl"]
+[ext_resource type="PackedScene" uid="uid://dvntpsl8kvsuq" path="res://game/scenes/game_music.tscn" id="7_l4dfk"]
 
 [node name="Game" type="Node2D" unique_id=1073428673]
 script = ExtResource("1_wowgv")
@@ -25,3 +26,5 @@ position = Vector2(16, 16)
 
 [node name="Water Bottle" parent="." unique_id=178286810 instance=ExtResource("6_gy5jl")]
 position = Vector2(175, 145)
+
+[node name="GameMusic" parent="." unique_id=1621195444 instance=ExtResource("7_l4dfk")]
