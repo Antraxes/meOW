@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 
 func spawn_cats() -> void:
 	# load the cat_scene
-	const cat_scene = preload("res://game/scenes/cat.tscn")
+	const cat_scene = preload("res://game/scenes/characters/cat.tscn")
 	# range is not inclusive, meaning a value of 4 will create 4 cats as it goes 0, 1, 2, 3
 	for i in range(3): 
 		# use the cat scene to make multiple instances of the cat

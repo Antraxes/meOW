@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://du6ucqee717m4"]
 
-[ext_resource type="FontFile" uid="uid://c5ddl1yll8m3b" path="res://assets/fonts/PressStart2P-Regular.ttf" id="1_fybxi"]
-[ext_resource type="Script" uid="uid://cm2gn7ady8s62" path="res://game/scenes/start_button.gd" id="2_gw611"]
-[ext_resource type="PackedScene" uid="uid://c3yumrsmeocjw" path="res://game/scenes/main_menu_music.tscn" id="3_unasj"]
+[ext_resource type="FontFile" uid="uid://c5ddl1yll8m3b" path="res://assets/fonts/PressStart2P-Regular.ttf" id="1_hnnuo"]
+[ext_resource type="Script" uid="uid://cm2gn7ady8s62" path="res://game/scripts/start_button.gd" id="2_r1545"]
+[ext_resource type="PackedScene" uid="uid://c3yumrsmeocjw" path="res://game/scenes/audio/main_menu_music.tscn" id="3_iq82s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6if87"]
 bg_color = Color(0.23031491, 0.23031494, 0.23031485, 1)
@@ -35,10 +35,10 @@ offset_right = 79.74194
 offset_bottom = 16.875
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_fybxi")
+theme_override_fonts/font = ExtResource("1_hnnuo")
 theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_6if87")
 text = "Start Game"
-script = ExtResource("2_gw611")
+script = ExtResource("2_r1545")
 
-[node name="MainMenuMusic" parent="." unique_id=1771623524 instance=ExtResource("3_unasj")]
+[node name="MainMenuMusic" parent="." unique_id=1771623524 instance=ExtResource("3_iq82s")]

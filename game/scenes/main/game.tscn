@@ -1,0 +1,30 @@
+[gd_scene format=4 uid="uid://dfvd4ao36sam8"]
+
+[ext_resource type="Script" uid="uid://2jxo4fmehqmf" path="res://game/scripts/game.gd" id="1_wowgv"]
+[ext_resource type="PackedScene" uid="uid://ckeewe68al0j8" path="res://game/scenes/ui/heat_prepardness_bar.tscn" id="2_ykdcs"]
+[ext_resource type="PackedScene" uid="uid://npjl22t2m8ic" path="res://game/scenes/assets/tile_map_layer.tscn" id="3_gy5jl"]
+[ext_resource type="Script" uid="uid://en5chd7fluum" path="res://game/scripts/tile_placement.gd" id="4_l4dfk"]
+[ext_resource type="PackedScene" uid="uid://cf4b8dmcqdf0l" path="res://game/scenes/characters/player_1.tscn" id="4_ykdcs"]
+[ext_resource type="PackedScene" uid="uid://dtthykwakkd5h" path="res://game/scenes/assets/water_bottle.tscn" id="6_gy5jl"]
+[ext_resource type="PackedScene" uid="uid://dvntpsl8kvsuq" path="res://game/scenes/audio/game_music.tscn" id="7_l4dfk"]
+
+[node name="Game" type="Node2D" unique_id=1073428673]
+script = ExtResource("1_wowgv")
+
+[node name="ProgressBar" parent="." unique_id=1075236411 instance=ExtResource("2_ykdcs")]
+z_index = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(58.935, 0)
+
+[node name="TileMapLayer" parent="." unique_id=600805659 instance=ExtResource("3_gy5jl")]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAA//////////8BAAAA//////////8CAAAA//////////8DAAAA//////////8EAAAA//////////8FAAAA//////////8GAAAA//////////8HAAAA//////////8IAAAA//////////8JAAAA//////////8JAAEA//////////8IAAEA//////////8HAAEA//////////8GAAEA//////////8FAAEA//////////8EAAEA//////////8DAAEA//////////8CAAEA//////////8BAAEA//////////8AAAEA//////////8AAAIA//////////8BAAIA//////////8CAAIA//////////8DAAIA//////////8EAAIA//////////8FAAIA//////////8GAAIA//////////8HAAIA//////////8IAAIA//////////8JAAIA//////////8JAAMA//////////8IAAMA//////////8HAAMA//////////8GAAMA//////////8FAAMA//////////8EAAMA//////////8DAAMA//////////8CAAMA//////////8BAAMA//////////8AAAMA//////////8AAAQA//////////8BAAQA//////////8CAAQA//////////8DAAQA//////////8EAAQA//////////8FAAQA//////////8GAAQA//////////8HAAQA//////////8IAAQA//////////8JAAQA//////////8JAAUA//////////8IAAUA//////////8HAAYA//////////8GAAYA//////////8FAAYA//////////8FAAUA//////////8EAAUA//////////8DAAUA//////////8DAAYA//////////8CAAYA//////////8BAAYA//////////8AAAYA//////////8AAAUA//////////8GAAUA//////////8HAAUA//////////8EAAYA//////////8IAAYA//////////8JAAYA//////////8JAAkA//////////8IAAkA//////////8HAAkA//////////8GAAkA//////////8FAAkA//////////8EAAkA//////////8DAAkA//////////8CAAkA//////////8BAAkA//////////8AAAkA//////////8AAAgA//////////8AAAcA//////////8BAAcA//////////8CAAcA//////////8DAAcA//////////8EAAcA//////////8FAAcA//////////8GAAcA//////////8HAAcA//////////8IAAcA//////////8JAAcA//////////8JAAgA//////////8IAAgA//////////8HAAgA//////////8GAAgA//////////8FAAgA//////////8EAAgA//////////8DAAgA//////////8CAAgA//////////8BAAgA//////////8BAAUA//////////8CAAUA//////////8=")
+script = ExtResource("4_l4dfk")
+
+[node name="Player1" parent="." unique_id=1120067669 instance=ExtResource("4_ykdcs")]
+position = Vector2(16, 16)
+
+[node name="Water Bottle" parent="." unique_id=178286810 instance=ExtResource("6_gy5jl")]
+position = Vector2(175, 145)
+
+[node name="GameMusic" parent="." unique_id=1621195444 instance=ExtResource("7_l4dfk")]
