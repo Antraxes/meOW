@@ -16,3 +16,5 @@ health potion sprite found at https://lornent.itch.io/heart-shaped-potion-bottle
 <img width="380" height="380" alt="Health potion" src="https://github.com/user-attachments/assets/c0aca61a-3131-4064-bf62-bf46ccb0fb2f" />
 
 main menu and game music found at https://chajamakesmusic.itch.io/cute-and-silly-rpg-music-pack
+
+letter symbols found at https://frontierx.itch.io/3d-pixel-fonts

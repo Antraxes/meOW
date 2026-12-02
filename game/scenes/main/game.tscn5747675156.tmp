@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dfvd4ao36sam8"]
+
+[ext_resource type="Script" uid="uid://2jxo4fmehqmf" path="res://game/scripts/game.gd" id="1_wowgv"]
+[ext_resource type="PackedScene" uid="uid://ckeewe68al0j8" path="res://game/scenes/ui/heat_prepardness_bar.tscn" id="2_ykdcs"]
+[ext_resource type="PackedScene" uid="uid://npjl22t2m8ic" path="res://game/scenes/assets/tile_map_layer.tscn" id="3_gy5jl"]
+[ext_resource type="Script" uid="uid://en5chd7fluum" path="res://game/scripts/tile_placement.gd" id="4_l4dfk"]
+[ext_resource type="PackedScene" uid="uid://cf4b8dmcqdf0l" path="res://game/scenes/characters/player_1.tscn" id="4_ykdcs"]
+[ext_resource type="PackedScene" uid="uid://dtthykwakkd5h" path="res://game/scenes/assets/water_bottle.tscn" id="6_gy5jl"]
+[ext_resource type="PackedScene" uid="uid://dvntpsl8kvsuq" path="res://game/scenes/audio/game_music.tscn" id="7_l4dfk"]
+[ext_resource type="Script" uid="uid://1ke7rg13v5tb" path="res://game/scripts/udp_listener.gd" id="8_2l0ev"]
+
+[node name="Game" type="Node2D" unique_id=1073428673]
+script = ExtResource("1_wowgv")
+
+[node name="ProgressBar" parent="." unique_id=1075236411 instance=ExtResource("2_ykdcs")]
+z_index = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(58.935, 0)
+
+[node name="TileMapLayer" parent="." unique_id=600805659 instance=ExtResource("3_gy5jl")]
+texture_filter = 1
+tile_map_data = PackedByteArray()
+script = ExtResource("4_l4dfk")
+
+[node name="Player1" parent="." unique_id=1120067669 instance=ExtResource("4_ykdcs")]
+position = Vector2(16, 16)
+
+[node name="Water Bottle" parent="." unique_id=178286810 instance=ExtResource("6_gy5jl")]
+position = Vector2(175, 145)
+
+[node name="GameMusic" parent="." unique_id=1621195444 instance=ExtResource("7_l4dfk")]
+
+[node name="UDPListener" type="Node" parent="." unique_id=360811551]
+script = ExtResource("8_2l0ev")

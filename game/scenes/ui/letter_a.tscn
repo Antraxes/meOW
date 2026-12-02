@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcnd2x4msc3hh"]
+
+[ext_resource type="Texture2D" uid="uid://cptscw63imyab" path="res://assets/ui/Letter A.png" id="1_1ola0"]
+
+[node name="LetterA" type="Sprite2D" unique_id=1256570554]
+texture = ExtResource("1_1ola0")

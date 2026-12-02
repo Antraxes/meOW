@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cf4b8dmcqdf0l"]
 
-[ext_resource type="Script" uid="uid://1oc4jo6dekyi" path="res://game/scripts/character_movement.gd" id="1_x7cmn"]
+[ext_resource type="Script" uid="uid://1oc4jo6dekyi" path="res://game/scripts/character.gd" id="1_x7cmn"]
 [ext_resource type="Texture2D" uid="uid://daycfao0610dr" path="res://assets/character/AnimationSheet.png" id="2_xhn35"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dakft"]
