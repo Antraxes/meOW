@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://npjl22t2m8ic" path="res://game/scenes/assets/tile_map_layer.tscn" id="3_gy5jl"]
 [ext_resource type="Script" uid="uid://en5chd7fluum" path="res://game/scripts/tile_placement.gd" id="4_l4dfk"]
 [ext_resource type="PackedScene" uid="uid://cf4b8dmcqdf0l" path="res://game/scenes/characters/player_1.tscn" id="4_ykdcs"]
-[ext_resource type="PackedScene" uid="uid://dtthykwakkd5h" path="res://game/scenes/assets/water_bottle.tscn" id="6_gy5jl"]
 [ext_resource type="PackedScene" uid="uid://dvntpsl8kvsuq" path="res://game/scenes/audio/game_music.tscn" id="7_l4dfk"]
 [ext_resource type="Script" uid="uid://1ke7rg13v5tb" path="res://game/scripts/udp_listener.gd" id="8_2l0ev"]
+[ext_resource type="PackedScene" uid="uid://yy3p2nm6b0na" path="res://game/scenes/assets/interactable.tscn" id="8_mnbyp"]
 
 [node name="Game" type="Node2D" unique_id=1073428673]
 script = ExtResource("1_wowgv")
@@ -25,10 +25,10 @@ script = ExtResource("4_l4dfk")
 [node name="Player1" parent="." unique_id=1120067669 instance=ExtResource("4_ykdcs")]
 position = Vector2(16, 16)
 
-[node name="Water Bottle" parent="." unique_id=178286810 instance=ExtResource("6_gy5jl")]
-position = Vector2(175, 145)
-
 [node name="GameMusic" parent="." unique_id=1621195444 instance=ExtResource("7_l4dfk")]
 
 [node name="UDPListener" type="Node" parent="." unique_id=360811551]
 script = ExtResource("8_2l0ev")
+
+[node name="Interactable" parent="." unique_id=371361375 instance=ExtResource("8_mnbyp")]
+position = Vector2(51, 53)
