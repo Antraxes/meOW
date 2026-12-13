@@ -9,7 +9,7 @@ func _ready() -> void:
 	if udp_socket.bind(udp_port) == OK:
 		print("UDP server bound to port: ", udp_port)
 	else:
-		print("Failed to connect UDP server to port:", udp_port)
+		print("Failed to connect UDP server to port: ", udp_port)
 		return
 
 func _process(delta: float) -> void:
@@ -29,7 +29,7 @@ func simulate_actions(message: String) -> void:
 			Input.action_press("move_left")
 			await get_tree().create_timer(0.1).timeout # wait a tenth of a second
 			Input.action_release("move_left")
-			#see if adding delay works
+			#see if adding delay works (IT DOESSSSS)
 		"2": 
 			Input.action_press("move_up")
 			await get_tree().create_timer(0.1).timeout

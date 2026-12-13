@@ -3,6 +3,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	spawn_cats()
+	spawn_buildings()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,3 +24,9 @@ func spawn_cats() -> void:
 		# bug was position of original cat scene not being at origin
 		#print("Cat local position: ", cat_instance.position)
 		#print("Cat global position: ", cat_instance.global_position)
+
+func spawn_buildings() -> void:
+	const building_scene = preload("res://game/scenes/buildings/building.tscn")
+	for i in range(10): 
+		var building_instance: Area2D = building_scene.instantiate()
+		add_child(building_instance)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b8fmgqwwgy3hm"]
+
+[ext_resource type="Script" uid="uid://bl4biour3xreb" path="res://game/scripts/building.gd" id="1_cq6th"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gytba"]
+load_path = "res://.godot/imported/village0001.png-eb02ba59c984a1c6721ccf10edbed14b.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nylb"]
+size = Vector2(14, 14)
+
+[node name="Building" type="Area2D" unique_id=856540369]
+script = ExtResource("1_cq6th")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=437352328]
+scale = Vector2(0.020140743, 0.020140743)
+texture = SubResource("CompressedTexture2D_gytba")
+offset = Vector2(-37.495, 0)
+region_enabled = true
+region_rect = Rect2(1024, 1024, 1024, 1024)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150070517]
+shape = SubResource("RectangleShape2D_7nylb")
+debug_color = Color(0.93357563, 0.25907594, 1.92523e-07, 0.41960785)
