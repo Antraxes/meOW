@@ -5,7 +5,7 @@ extends CharacterBody2D
 # could be based on enums and set a different enum value for each instatiated player?
 # make sure to remove player from loading scene and instead instatiate it like cats
 #-------------------------#
-
+@onready var a_button_sprite: Sprite2D = $AButtonSprite
 var is_moving: bool = false # to prevent multiple button presses whilst player is moving in tween
 var tween_time: float = 0.35
 
@@ -88,5 +88,13 @@ func player_key_press() -> void:
 				is_moving = false
 			)
 
-func check_player_collisions() -> void:
-	pass
+# this didn't work for ages, figured out that in the inspector
+# set collision layer on the area2d node itself, not the player node
+# layer is what the object is, mask is what it can interact with
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	#print("Area entered: " + area.get_name())
+	a_button_sprite.set_visible(true)
+
+func _on_area_2d_area_exited(area: Area2D) -> void:
+	#print("Area entered: " + area.get_name())
+	a_button_sprite.set_visible(false)

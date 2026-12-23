@@ -9,6 +9,7 @@ load_path = "res://.godot/imported/village0001.png-eb02ba59c984a1c6721ccf10edbed
 size = Vector2(14, 14)
 
 [node name="Building" type="Area2D" unique_id=856540369]
+collision_layer = 2
 script = ExtResource("1_cq6th")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=437352328]

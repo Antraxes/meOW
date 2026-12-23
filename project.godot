@@ -31,10 +31,6 @@ window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 
-[global_group]
-
-Player=""
-
 [input]
 
 move_up={
@@ -81,7 +77,7 @@ decrease_meter={
 [layer_names]
 
 2d_physics/layer_1="Player"
-2d_physics/layer_2="Interactable"
+2d_physics/layer_2="Building"
 
 [physics]
 
