@@ -9,6 +9,12 @@ extends CharacterBody2D
 var is_moving: bool = false # to prevent multiple button presses whilst player is moving in tween
 var tween_time: float = 0.35
 
+# used to keep track of areas entered and exited by player. 
+# This is to fix a bug where the button prompt doesnt work when player moves
+# from one area2d to another. now button prompt only stops displaying when
+# entered_areas is empty
+var entered_areas: Array[Area2D] = [] 
+
 func _ready() -> void: # runs once at startup
 	HelperFunctions.randomly_spawn_scene(self)
 	$AnimatedSprite2D.play("idle")
@@ -99,8 +105,16 @@ func player_key_press() -> void:
 # layer is what the object is, mask is what it can interact with
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	#print("Area entered: " + area.get_name())
+	# keep track of area2d's entered
+	if area not in entered_areas: # use of "not in" was a syntax guess and it works! love gdscript actually
+		entered_areas.append(area)
 	a_button_sprite.set_visible(true)
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	#print("Area entered: " + area.get_name())
-	a_button_sprite.set_visible(false)
+	# remove area2d from array when player exits it
+	if area in entered_areas:
+		entered_areas.erase(area)
+	# only hide button prompt if entered_areas in empty, meaning the player is not within any area2Ds
+	if entered_areas.size() == 0:
+		a_button_sprite.set_visible(false)
