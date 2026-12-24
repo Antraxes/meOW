@@ -131,6 +131,7 @@ collision_mask = 2
 script = ExtResource("1_x7cmn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1344472186]
+z_index = 20
 texture_filter = 1
 position = Vector2(2.4233807e-27, 2.4233807e-27)
 scale = Vector2(0.055253915, 0.055253915)
@@ -139,10 +140,10 @@ animation = &"idle"
 frame_progress = 0.634156
 offset = Vector2(0, -2.905)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=339931214]
+[node name="Hitbox" type="Area2D" parent="." unique_id=339931214]
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2073220130]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2073220130]
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_cq6th")
 
@@ -152,5 +153,5 @@ position = Vector2(-0.6, -13.1)
 scale = Vector2(0.6020447, 0.6475173)
 texture = ExtResource("3_s0t6r")
 
-[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Hitbox" to="." method="_on_area_2d_area_exited"]

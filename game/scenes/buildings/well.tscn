@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://6j8tfdv2s1d5"]
+
+[ext_resource type="Script" uid="uid://dkt3f6lf4li3e" path="res://game/scenes/buildings/well.gd" id="1_t7mca"]
+[ext_resource type="Texture2D" uid="uid://1kld6lpdouuj" path="res://assets/buildings/water-well-and-buckets.png" id="1_y55pf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fprfx"]
+size = Vector2(14, 14)
+
+[node name="Well" type="Area2D" unique_id=918966212]
+collision_layer = 2
+script = ExtResource("1_t7mca")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=843003918]
+texture_filter = 1
+scale = Vector2(0.042, 0.032)
+texture = ExtResource("1_y55pf")
+region_enabled = true
+region_rect = Rect2(0, 0, 340, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=813665363]
+shape = SubResource("RectangleShape2D_fprfx")
+debug_color = Color(0.93333334, 0.25882354, 0, 0.41960785)

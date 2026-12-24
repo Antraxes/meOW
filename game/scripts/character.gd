@@ -87,6 +87,12 @@ func player_key_press() -> void:
 				$AnimatedSprite2D.play("idle")
 				is_moving = false
 			)
+	if Input.is_action_just_pressed("interact"):
+		var overlapping_hitboxes: Array[Area2D] = $Hitbox.get_overlapping_areas()
+		for hitbox in overlapping_hitboxes:
+			if hitbox is Area2D and hitbox is Well: # Well is the class_name for Well scenes which is setup in Well script
+				pass
+
 
 # this didn't work for ages, figured out that in the inspector
 # set collision layer on the area2d node itself, not the player node

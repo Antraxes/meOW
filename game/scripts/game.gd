@@ -4,6 +4,7 @@ extends Node2D
 func _ready() -> void:
 	spawn_cats()
 	spawn_buildings()
+	spawn_wells()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -30,3 +31,9 @@ func spawn_buildings() -> void:
 	for i in range(10): 
 		var building_instance: Area2D = building_scene.instantiate()
 		add_child(building_instance)
+
+func spawn_wells() -> void:
+	const well_scene = preload("res://game/scenes/buildings/well.tscn")
+	for i in range(1):
+		var well_instance: Area2D = well_scene.instantiate()
+		add_child(well_instance)

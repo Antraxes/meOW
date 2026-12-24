@@ -20,3 +20,40 @@ main menu and game music found at https://chajamakesmusic.itch.io/cute-and-silly
 letter symbols found at https://frontierx.itch.io/3d-pixel-fonts
 
 building assets found at https://styloo.itch.io/2d-village
+
+water well asset found at https://gillianrtm.weebly.com/pixel-art.html
+
+### CURRENT TODO LIST
+- Make it so that items such as buildings, wells, etc are "registered" in some way to the tile they are currently on.
+
+This is to make it so that structures such as these do not spawn on top of one another at game start
+
+- Add functionality to player for all types of interaction such as gathering water from well, interacting with homes, making the heat kits etc
+
+#### DELIVERY DRIVER
+
+Currently implementing the first interaction which is gathering of water from the well by the Delivery Driver
+
+- When interacting with well, have water bottles appear on an empty tile next to the well up to a maximum of 6. Use sprites when available for this.
+
+Player can then interact with this tile to "pickup" water bottles and visibly carry them to the delivery van. Delivery van will only hold six bottles max.
+
+- Delivery van can then be used to drive bottles to the pharmacy and placed in a box, where they will be used alongside other materials to create heat kits.
+- When heatkits are completed they can be collected by DD to be given to houses asking for one
+- Heat prepardness meter will increase with each successful heatkit delivery
+
+#### SOCIAL WORKER
+- Social worker will have a "base of operations" such as an office where they will use a phone
+- Buildings around the map will have a question mark randomly spawn above them after the phone is used
+- Social worker will go to these buildings to check on residents by interacting with the building
+- The question mark will change into a heatkit icon 50% of the time, meaning a heatkit created by the pharmacist will need to be delivered by the delivery driver
+
+
+#### PHARMACIST
+
+- Will have three workstations and one dropoff point within the Pharmacy, which will take up a 3x6 tile area
+- Creating one heatkit is a production chain using all three workstations.
+- Station 1 will be to create medicine
+- Station 2 will be to collect water bottle provided by the delivery driver
+- Station 3 will be the assembly station which will combine medicine and water bottle to create a heatkit
+- Heatkits must be placed in the dropoff point for the delivery driver to be able to collect them to deliver to homes requesting heatkits.
