@@ -4,6 +4,7 @@ func _ready() -> void:
 	var tile_map_layer: TileMapLayer = self
 	
 	# this is for whenever i change the number of tiles to 20x20, comment out if 10x10
+	# This makes the size of tiles 16x16px
 	tile_map_layer.scale = Vector2(0.5, 0.5)
 	
 	#https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.html
