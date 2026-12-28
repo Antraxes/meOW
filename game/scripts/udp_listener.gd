@@ -42,5 +42,5 @@ func simulate_actions(message: String) -> void:
 			Input.action_press("move_down")
 			await get_tree().create_timer(0.1).timeout
 			Input.action_release("move_down")
-		"No Button": 
+		_: 
 			print("No Button input was sent. Check switch-case in esp32 code.")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://qtnxao1d2ocv"]
+
+[ext_resource type="Script" uid="uid://cpnjxer3vkawh" path="res://game/scripts/player_movement_component.gd" id="1_p5cgm"]
+
+[node name="MovementComponent" type="Node2D" unique_id=1654932964]
+script = ExtResource("1_p5cgm")

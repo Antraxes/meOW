@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://bcs0gy3sxjvu7"]
+
+[ext_resource type="Texture2D" uid="uid://byi5v3egk8mvw" path="res://assets/character/Social worker .png" id="1_xwbwl"]
+[ext_resource type="PackedScene" uid="uid://dufvw3h3drpjy" path="res://game/scenes/characters/interaction_component.tscn" id="2_icv43"]
+[ext_resource type="Texture2D" uid="uid://cptscw63imyab" path="res://assets/ui/Letter A.png" id="2_uedr7"]
+[ext_resource type="PackedScene" uid="uid://qtnxao1d2ocv" path="res://game/scenes/characters/movement_component.tscn" id="3_uedr7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuh2w"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ahvx"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6m0dh"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22476"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27wgw"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(2304, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn5kq"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(2048, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjefo"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(1792, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr4h6"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1e23s"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(1280, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7ymr"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(1536, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50t5q"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(2560, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5c82w"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(2816, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra0ld"]
+atlas = ExtResource("1_xwbwl")
+region = Rect2(3072, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fprfx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuh2w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ahvx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6m0dh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22476")
+}],
+"loop": 1,
+"name": &"move_down",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27wgw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dn5kq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjefo")
+}],
+"loop": 1,
+"name": &"move_left",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr4h6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1e23s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7ymr")
+}],
+"loop": 1,
+"name": &"move_right",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50t5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5c82w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ra0ld")
+}],
+"loop": 1,
+"name": &"move_up",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_li7q4"]
+size = Vector2(29, 29)
+
+[node name="SocialWorker" type="CharacterBody2D" unique_id=1754384546]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1780221591]
+scale = Vector2(0.055, 0.055)
+sprite_frames = SubResource("SpriteFrames_fprfx")
+animation = &"move_up"
+frame_progress = 0.38462427
+offset = Vector2(-5.975, 0.205)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1329019942]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=991417563]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_li7q4")
+
+[node name="AButtonSprite" type="Sprite2D" parent="." unique_id=655537549]
+visible = false
+position = Vector2(-0.6, -13.1)
+scale = Vector2(0.6020447, 0.6475173)
+texture = ExtResource("2_uedr7")
+
+[node name="MovementComponent" parent="." unique_id=1654932964 instance=ExtResource("3_uedr7")]
+
+[node name="InteractionComponent" parent="." unique_id=274268939 instance=ExtResource("2_icv43")]

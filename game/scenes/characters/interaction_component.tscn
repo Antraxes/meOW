@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dufvw3h3drpjy"]
+
+[ext_resource type="Script" uid="uid://uua65t3wa6ts" path="res://game/scripts/player_interaction_component.gd" id="1_wnkd1"]
+
+[node name="InteractionComponent" type="Node2D" unique_id=274268939]
+script = ExtResource("1_wnkd1")

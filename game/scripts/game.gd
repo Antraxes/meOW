@@ -9,6 +9,7 @@ func _ready() -> void:
 	spawn_buildings()
 	spawn_wells()
 	print_grid()
+	spawn_players()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -40,6 +41,16 @@ func print_grid() -> void:
 			else:
 				line += str(grid_array[y][x].get_name()) + " "
 		print(line)
+
+func spawn_players() -> void:
+	const delivery_driver_scene: PackedScene = preload("res://game/scenes/characters/delivery_driver.tscn")
+	const social_worker_scene: PackedScene = preload("res://game/scenes/characters/social_worker.tscn")
+	const scene_array: Array[PackedScene] = [delivery_driver_scene, social_worker_scene]
+	
+	for scene in scene_array:
+		var scene_instance: CharacterBody2D = scene.instantiate()
+		HelperFunctions.randomly_spawn_scene(scene_instance)
+		add_child(scene_instance)
 
 func spawn_cats() -> void:
 	# load the cat_scene

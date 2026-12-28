@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://ckeewe68al0j8" path="res://game/scenes/ui/heat_prepardness_bar.tscn" id="2_ykdcs"]
 [ext_resource type="PackedScene" uid="uid://npjl22t2m8ic" path="res://game/scenes/assets/tile_map_layer.tscn" id="3_gy5jl"]
 [ext_resource type="Script" uid="uid://en5chd7fluum" path="res://game/scripts/tile_placement.gd" id="4_l4dfk"]
-[ext_resource type="PackedScene" uid="uid://cf4b8dmcqdf0l" path="res://game/scenes/characters/player_1.tscn" id="4_ykdcs"]
 [ext_resource type="PackedScene" uid="uid://dvntpsl8kvsuq" path="res://game/scenes/audio/game_music.tscn" id="7_l4dfk"]
 [ext_resource type="Script" uid="uid://1ke7rg13v5tb" path="res://game/scripts/udp_listener.gd" id="8_2l0ev"]
 
@@ -20,9 +19,6 @@ offset_transform_position = Vector2(58.935, 0)
 texture_filter = 1
 tile_map_data = PackedByteArray()
 script = ExtResource("4_l4dfk")
-
-[node name="Player1" parent="." unique_id=1120067669 instance=ExtResource("4_ykdcs")]
-position = Vector2(16, 16)
 
 [node name="GameMusic" parent="." unique_id=1621195444 instance=ExtResource("7_l4dfk")]
 
