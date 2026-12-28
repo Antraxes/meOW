@@ -17,6 +17,14 @@ func _process(delta: float) -> void:
 
 func create_grid_container() -> void:
 	# fill grid array with arrays initialised with null values
+	# array of 5x5 looks like
+	#[
+		#[null, null, null, null, null],
+		#[null, null, null, null, null],
+		#[null, null, null, null, null],
+		#[null, null, null, null, null],
+		#[null, null, null, null, null],
+	#]
 	for y in range(GlobalConstants.GRID_SIZE):
 		var row: Array = []
 		for x in range(GlobalConstants.GRID_SIZE):
@@ -48,17 +56,33 @@ func spawn_cats() -> void:
 		#print("Cat local position: ", cat_instance.position)
 		#print("Cat global position: ", cat_instance.global_position)
 
+# spawns buildings and adds them to grid_array
 func spawn_buildings() -> void:
 	const building_scene = preload("res://game/scenes/buildings/building.tscn")
-	for i in range(10): 
-		var building_instance: Area2D = building_scene.instantiate()
-		HelperFunctions.randomly_spawn_scene(building_instance) # choose a rand pos for building
-		var building_grid_pos: Vector2 = HelperFunctions.convert_pos_to_grid_cell(building_instance.position)
-		grid_array[building_grid_pos.y][building_grid_pos.x] = building_instance
-		add_child(building_instance)
+	add_to_grid_array_and_spawn(building_scene, 20)
 
 func spawn_wells() -> void:
-	const well_scene = preload("res://game/scenes/buildings/well.tscn")
-	for i in range(1):
-		var well_instance: Area2D = well_scene.instantiate()
-		add_child(well_instance)
+	const well_scene: PackedScene = preload("res://game/scenes/buildings/well.tscn")
+	add_to_grid_array_and_spawn(well_scene, 1)
+
+# i started to write the code so that well spawning also checks the grid_array for scenes.
+# whilst doing this i realised the code was similar to the code in spawn_buildings
+# and so i made this function to work for all scenes that would be added to the grid
+# i also changed the while loop so that its more clean and concise, and is included in the code documentation
+# DO NOT USE THIS FOR PLAYERS OR NPCS - this code is for static scenes that can be interacted with ONLY
+func add_to_grid_array_and_spawn(preloaded_scene: PackedScene, num_of_instances: int) -> void:
+	# loops for number of scenes wanted on map
+	for i in range(num_of_instances):
+		var scene_instance: Node2D = preloaded_scene.instantiate()
+		var scene_grid_pos: Vector2
+		var num_of_attempts: int = 0
+		# loops until a free tile is found
+		while num_of_attempts < GlobalConstants.GRID_SIZE * GlobalConstants.GRID_SIZE:
+			HelperFunctions.randomly_spawn_scene(scene_instance)
+			scene_grid_pos = HelperFunctions.convert_pos_to_grid_cell(scene_instance.position)
+			if grid_array[scene_grid_pos.y][scene_grid_pos.x] == null:
+				break
+			num_of_attempts += 1
+		# when free tile is found, add to the grid_array
+		grid_array[scene_grid_pos.y][scene_grid_pos.x] = scene_instance
+		add_child(scene_instance)
