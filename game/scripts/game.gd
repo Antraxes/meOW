@@ -1,13 +1,14 @@
 extends Node2D
 
 var grid_array: Array[Array] = []
+var blocked_cells: Dictionary = {} # used to prevent certain scenes from spawning in cells surrounding a well
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	create_grid_container()
 	spawn_cats()
+	spawn_wells() # keep this before spawn_buildings()
 	spawn_buildings()
-	spawn_wells()
 	print_grid()
 	spawn_players()
 
@@ -89,13 +90,21 @@ func add_to_grid_array_and_spawn(preloaded_scene: PackedScene, num_of_instances:
 		var scene_instance: Node2D = preloaded_scene.instantiate()
 		var scene_grid_pos: Vector2
 		var num_of_attempts: int = 0
-		# loops until a free tile is found
+
+		# loops until a free tile is found, stops if no free tile is found after checking them all
+		# a free tile is a tile that has no buildings on it and also is not blocked
+		# cells are considered blocked if they are neighbouring a well (all 8 tiles, not just cardinal)
 		while num_of_attempts < GlobalConstants.GRID_SIZE * GlobalConstants.GRID_SIZE:
 			HelperFunctions.randomly_spawn_scene(scene_instance)
 			scene_grid_pos = HelperFunctions.convert_pos_to_grid_cell(scene_instance.position)
-			if grid_array[scene_grid_pos.y][scene_grid_pos.x] == null:
+			# check to see if tile is empty AND is not in the dictionary of blocked cells
+			if grid_array[scene_grid_pos.y][scene_grid_pos.x] == null and not blocked_cells.has(scene_grid_pos):
+				if scene_instance.name == "Well":
+					HelperFunctions.block_well_neighbours(scene_grid_pos, blocked_cells)
+					# print("Well created and neighbours blocked") # used for debugging
 				break
 			num_of_attempts += 1
 		# when free tile is found, add to the grid_array
 		grid_array[scene_grid_pos.y][scene_grid_pos.x] = scene_instance.name
 		add_child(scene_instance)
+		

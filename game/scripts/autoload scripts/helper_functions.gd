@@ -24,10 +24,19 @@ func check_neighbouring_grid_cells(grid_array: Array[Array], center_cell_pos: Ve
 			var new_x : float = center_cell_pos.x + dx
 			var new_y : float = center_cell_pos.y + dy
 			# check that surrounding tiles are not out of bounds
-			if (new_y >= 0 and new_y <= GlobalConstants.GRID_SIZE) and (new_x >= 0 and new_x <= GlobalConstants.GRID_SIZE):
+			if (new_y >= 0 and new_y <= GlobalConstants.GRID_SIZE - 1) and (new_x >= 0 and new_x <= GlobalConstants.GRID_SIZE - 1):
 				if grid_array[new_y][new_x] == null:
 					return Vector2(new_x, new_y)
 	assert(false, "no empty neighbouring tiles found")
 	
 	# the below code is redundant bc of assert but ive put it there to satisfy static typing errors
 	return Vector2(-1, -1)
+
+func block_well_neighbours(well_cell: Vector2, blocked_cells_dict: Dictionary) -> void:
+	for dy: int in [-1, 0, 1]:
+		for dx: int in [-1, 0, 1]:
+			var new_x : float = well_cell.x + dx
+			var new_y : float = well_cell.y + dy
+			# check that surrounding tiles are not out of bounds
+			if (new_y >= 0 and new_y <= GlobalConstants.GRID_SIZE - 1) and (new_x >= 0 and new_x <= GlobalConstants.GRID_SIZE - 1):
+				blocked_cells_dict[Vector2(new_x, new_y)] = true
