@@ -5,9 +5,9 @@ var is_moving: bool = false # to prevent multiple button presses whilst player i
 var tween_time: float = 0.35
 
 func _physics_process(_delta: float) -> void: # loops code within at a fixed interval as game is running, default is 60fps
-	player_key_press()
+	player_movement_key_press()
 
-func player_key_press() -> void:
+func player_movement_key_press() -> void:
 	
 	# changed Input.is_action_just_released to Input.is_action_just_pressed as it initially felt like there was input delay until the change
 	# move_up, move_down, move_left, move_right keys are setup in Input Map in Project Settings
@@ -15,6 +15,8 @@ func player_key_press() -> void:
 	# this works, but movement is abrupt and quick. Research how to use tweens to move smoothly from one tile to another, and also add the running animation when moving.
 	# NOW FIXED WITH TWEENS
 	
+	# this code used to be attached to the player script, but ive since moved it to a new node called movementcomponent.
+	# references to self has been changed to $".." as self no longer refers to the root player node.
 	if is_moving: # prevents code from running whilst tween is animating
 		return
 	
@@ -24,7 +26,7 @@ func player_key_press() -> void:
 			return
 		else:
 			# make sure to only create a tween when the action is pressed, otherwise many tweens will be made in the scene tree every frame
-			# once tween_callback is called tween cleans it$".." up
+			# once tween_callback is called tween cleans itself up
 			var tween: Tween = create_tween()
 			var target_pos: float = $"..".position.y - GlobalConstants.TILE_SIZE
 			is_moving = true

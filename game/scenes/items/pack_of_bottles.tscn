@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bcwf1s44ymbun"]
+
+[ext_resource type="Texture2D" uid="uid://crf7w1iy0coxo" path="res://assets/task items/bottles.png" id="1_pe4cv"]
+
+[node name="PackOfBottles" type="Node2D" unique_id=1483918548]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=140712036]
+scale = Vector2(0.032, 0.032)
+texture = ExtResource("1_pe4cv")

@@ -12,13 +12,34 @@ func _ready() -> void:
 	# this is programatically connecting signals which is easier in my head for me to conceptualise compared to doing it in the inspector
 	player_hitbox.area_entered.connect(_on_area_2d_area_entered)
 	player_hitbox.area_exited.connect(_on_area_2d_area_exited)
+
+func _physics_process(_delta: float) -> void:
+	check_player_interaction()
 	
 func check_player_interaction() -> void:
 	if Input.is_action_just_pressed("interact"):
-		var overlapping_hitboxes: Array[Area2D] = player_hitbox.get_overlapping_areas()
-		for hitbox in overlapping_hitboxes:
-			if hitbox is Area2D and hitbox is Well: # Well is the class_name for Well scenes which is setup in Well script
-				pass
+		var root_game_node: Node2D = self.get_parent().get_parent()
+		# get grid_array from Game node
+		var grid_array: Array[Array] = root_game_node.get("grid_array")
+		# get pixel coords of player and convert to grid coords
+		var player_grid_coords: Vector2 = HelperFunctions.convert_pos_to_grid_cell(self.get_parent().position)
+		# print("Player grid coords are: " + str(player_grid_coords))
+		
+		# check if player is on the same tile as a well
+		if grid_array[player_grid_coords.y][player_grid_coords.x] == "Well":
+			# look for empty tiles around the well
+			var empty_neighbour_pos: Vector2 = HelperFunctions.check_neighbouring_grid_cells(grid_array, player_grid_coords)
+			# print("Empty neighbour grid pos is: " + str(empty_neighbour_pos))
+			# create a bottle instance
+			const bottle_scene: PackedScene = preload("res://game/scenes/items/pack_of_bottles.tscn")
+			var bottle_instance: Node2D = bottle_scene.instantiate()
+			# print("Bottle starts at x: " + str(bottle_instance.global_position.x) + " y: " + str(bottle_instance.global_position.y))
+			var half_a_tile: Vector2 = Vector2(GlobalConstants.TILE_SIZE / 2.0, GlobalConstants.TILE_SIZE / 2.0)
+			# place bottle in the empty tile and reposition to the center of the tile
+			bottle_instance.global_position = HelperFunctions.convert_grid_cell_to_pos(empty_neighbour_pos) + half_a_tile
+			# add the bottle instance to the game
+			root_game_node.add_child(bottle_instance)
+			# print("Bottle created at x: " + str(bottle_instance.global_position.x) + " y: " + str(bottle_instance.global_position.y))
 
 # this didn't work for ages, figured out that in the inspector
 # set collision layer on the area2d node itself, not the player node

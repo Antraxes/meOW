@@ -12,7 +12,7 @@ func _ready() -> void:
 		print("Failed to connect UDP server to port: ", udp_port)
 		return
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	listen_for_packets()
 
 func listen_for_packets() -> void:

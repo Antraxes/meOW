@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func create_grid_container() -> void:
@@ -37,15 +37,17 @@ func print_grid() -> void:
 		var line: String = ""
 		for x in range(GlobalConstants.GRID_SIZE):
 			if grid_array[y][x] == null:
-				line += ". "
+				line += "null "
 			else:
-				line += str(grid_array[y][x].get_name()) + " "
+				line += grid_array[y][x] + " "
 		print(line)
 
 func spawn_players() -> void:
+	# add these back in when assigning of players to controllers works
 	const delivery_driver_scene: PackedScene = preload("res://game/scenes/characters/delivery_driver.tscn")
-	const social_worker_scene: PackedScene = preload("res://game/scenes/characters/social_worker.tscn")
-	const scene_array: Array[PackedScene] = [delivery_driver_scene, social_worker_scene]
+	#const social_worker_scene: PackedScene = preload("res://game/scenes/characters/social_worker.tscn")
+	#const scene_array: Array[PackedScene] = [delivery_driver_scene, social_worker_scene]
+	const scene_array: Array[PackedScene] = [delivery_driver_scene] # replace with above array later
 	
 	for scene in scene_array:
 		var scene_instance: CharacterBody2D = scene.instantiate()
@@ -77,7 +79,7 @@ func spawn_wells() -> void:
 	add_to_grid_array_and_spawn(well_scene, 1)
 
 # i started to write the code so that well spawning also checks the grid_array for scenes.
-# whilst doing this i realised the code was similar to the code in spawn_buildings
+# whilst doing this i realised the code was similar to the previous code in spawn_buildings
 # and so i made this function to work for all scenes that would be added to the grid
 # i also changed the while loop so that its more clean and concise, and is included in the code documentation
 # DO NOT USE THIS FOR PLAYERS OR NPCS - this code is for static scenes that can be interacted with ONLY
@@ -95,5 +97,5 @@ func add_to_grid_array_and_spawn(preloaded_scene: PackedScene, num_of_instances:
 				break
 			num_of_attempts += 1
 		# when free tile is found, add to the grid_array
-		grid_array[scene_grid_pos.y][scene_grid_pos.x] = scene_instance
+		grid_array[scene_grid_pos.y][scene_grid_pos.x] = scene_instance.name
 		add_child(scene_instance)
