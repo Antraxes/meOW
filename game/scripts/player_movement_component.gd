@@ -1,4 +1,5 @@
 extends Node2D
+class_name PlayerMovementComponent
 
 @onready var player_sprite: AnimatedSprite2D = $"../AnimatedSprite2D"
 var is_moving: bool = false # to prevent multiple button presses whilst player is moving in tween

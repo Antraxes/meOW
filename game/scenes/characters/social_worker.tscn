@@ -132,8 +132,7 @@ size = Vector2(29, 29)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1780221591]
 scale = Vector2(0.055, 0.055)
 sprite_frames = SubResource("SpriteFrames_fprfx")
-animation = &"move_up"
-frame_progress = 0.38462427
+animation = &"idle"
 offset = Vector2(-5.975, 0.205)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1329019942]

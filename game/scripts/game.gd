@@ -49,7 +49,7 @@ func spawn_players() -> void:
 	#const social_worker_scene: PackedScene = preload("res://game/scenes/characters/social_worker.tscn")
 	#const scene_array: Array[PackedScene] = [delivery_driver_scene, social_worker_scene]
 	const scene_array: Array[PackedScene] = [delivery_driver_scene] # replace with above array later
-	
+	#const scene_array: Array[PackedScene] = [social_worker_scene]
 	for scene in scene_array:
 		var scene_instance: CharacterBody2D = scene.instantiate()
 		HelperFunctions.randomly_spawn_scene(scene_instance)
