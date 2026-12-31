@@ -4,6 +4,7 @@ extends Node2D
 var is_moving: bool = false # to prevent multiple button presses whilst player is moving in tween
 var tween_time: float = 0.35
 
+
 func _physics_process(_delta: float) -> void: # loops code within at a fixed interval as game is running, default is 60fps
 	player_movement_key_press()
 
@@ -82,3 +83,9 @@ func player_movement_key_press() -> void:
 				player_sprite.play("idle")
 				is_moving = false
 			)
+	# only used for testing
+	elif Input.is_action_just_pressed("click"):
+		var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+		var tile_pos: Vector2 = HelperFunctions.convert_pos_to_grid_cell(mouse_pos)
+		tile_pos = HelperFunctions.convert_grid_cell_to_pos(tile_pos) # this sets tile_pos to the origin of the tile (the top left)
+		$"..".position = tile_pos + GlobalConstants.HALF_TILE

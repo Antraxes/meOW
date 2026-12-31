@@ -5,8 +5,10 @@ extends Node2D
 # from one area2d to another. now button prompt only stops displaying when
 # entered_areas is empty
 @onready var a_button_sprite: Sprite2D = $"../AButtonSprite"
+@onready var bottle_sprite: Sprite2D = $"../BottleSprite"
 @onready var player_hitbox: Area2D = $"../Hitbox"
-var entered_areas: Array[Area2D] = [] 
+var entered_areas: Array[Area2D] = []
+var is_holding_bottle: bool = false
 
 func _ready() -> void:
 	# this is programatically connecting signals which is easier in my head for me to conceptualise compared to doing it in the inspector
@@ -39,7 +41,23 @@ func check_player_interaction() -> void:
 			bottle_instance.global_position = HelperFunctions.convert_grid_cell_to_pos(empty_neighbour_pos) + half_a_tile
 			# add the bottle instance to the game
 			root_game_node.add_child(bottle_instance)
+			grid_array[empty_neighbour_pos.y][empty_neighbour_pos.x] = bottle_instance.name
 			# print("Bottle created at x: " + str(bottle_instance.global_position.x) + " y: " + str(bottle_instance.global_position.y))
+		
+		elif grid_array[player_grid_coords.y][player_grid_coords.x] == "PackOfBottles":
+			#print("You interacted with bottles")
+			bottle_sprite.set_visible(true)
+			is_holding_bottle = true
+			# find pack of bottles, check if it exists, then remove it from game and also grid_array
+			# if it does not exist, close game and print error using assert
+			var pack_of_bottles: Variant = root_game_node.get_node_or_null("PackOfBottles")
+			if pack_of_bottles == null:
+				assert(false, "No PackOfBottles node found, check to see if it is a child of the Game node")
+			# https://forum.godotengine.org/t/how-exactly-remove-child-works/2842
+			pack_of_bottles.queue_free() # this is better than remove child as queue_free also removes the node from memory
+			grid_array[player_grid_coords.y][player_grid_coords.x] = null
+			
+			
 
 # this didn't work for ages, figured out that in the inspector
 # set collision layer on the area2d node itself, not the player node
