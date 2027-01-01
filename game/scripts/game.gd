@@ -45,11 +45,11 @@ func print_grid() -> void:
 
 func spawn_players() -> void:
 	# add these back in when assigning of players to controllers works
-	const delivery_driver_scene: PackedScene = preload("res://game/scenes/characters/delivery_driver.tscn")
-	#const social_worker_scene: PackedScene = preload("res://game/scenes/characters/social_worker.tscn")
+	#const delivery_driver_scene: PackedScene = preload("res://game/scenes/characters/delivery_driver.tscn")
+	const social_worker_scene: PackedScene = preload("res://game/scenes/characters/social_worker.tscn")
 	#const scene_array: Array[PackedScene] = [delivery_driver_scene, social_worker_scene]
-	const scene_array: Array[PackedScene] = [delivery_driver_scene] # replace with above array later
-	#const scene_array: Array[PackedScene] = [social_worker_scene]
+	#const scene_array: Array[PackedScene] = [delivery_driver_scene] # replace with above array later
+	const scene_array: Array[PackedScene] = [social_worker_scene]
 	for scene in scene_array:
 		var scene_instance: CharacterBody2D = scene.instantiate()
 		HelperFunctions.randomly_spawn_scene(scene_instance)
@@ -73,7 +73,10 @@ func spawn_cats() -> void:
 # spawns buildings and adds them to grid_array
 func spawn_buildings() -> void:
 	const building_scene = preload("res://game/scenes/buildings/building.tscn")
+	const social_worker_building_scene = preload("res://game/scenes/buildings/social_worker_building.tscn")
 	add_to_grid_array_and_spawn(building_scene, 20)
+	add_to_grid_array_and_spawn(social_worker_building_scene, 1)
+	
 
 func spawn_wells() -> void:
 	const well_scene: PackedScene = preload("res://game/scenes/buildings/well.tscn")
@@ -90,7 +93,11 @@ func add_to_grid_array_and_spawn(preloaded_scene: PackedScene, num_of_instances:
 		var scene_instance: Node2D = preloaded_scene.instantiate()
 		var scene_grid_pos: Vector2
 		var num_of_attempts: int = 0
-
+		
+		# this is used to help show speech bubble sprite when social worker activates buildings
+		if scene_instance.name == "Building":
+			scene_instance.add_to_group("Buildings")
+			
 		# loops until a free tile is found, stops if no free tile is found after checking them all
 		# a free tile is a tile that has no buildings on it and also is not blocked
 		# cells are considered blocked if they are neighbouring a well (all 8 tiles, not just cardinal)

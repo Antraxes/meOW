@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dufvw3h3drpjy" path="res://game/scenes/characters/interaction_component.tscn" id="2_icv43"]
 [ext_resource type="Texture2D" uid="uid://cptscw63imyab" path="res://assets/ui/Letter A.png" id="2_uedr7"]
 [ext_resource type="PackedScene" uid="uid://qtnxao1d2ocv" path="res://game/scenes/characters/movement_component.tscn" id="3_uedr7"]
+[ext_resource type="Script" uid="uid://cmvkexrpe66ve" path="res://game/scripts/social_worker_interaction_component.gd" id="5_uedr7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xuh2w"]
 atlas = ExtResource("1_xwbwl")
@@ -128,6 +129,7 @@ animations = [{
 size = Vector2(29, 29)
 
 [node name="SocialWorker" type="CharacterBody2D" unique_id=1754384546]
+z_index = 20
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1780221591]
 scale = Vector2(0.055, 0.055)
@@ -151,3 +153,4 @@ texture = ExtResource("2_uedr7")
 [node name="MovementComponent" parent="." unique_id=1654932964 instance=ExtResource("3_uedr7")]
 
 [node name="InteractionComponent" parent="." unique_id=274268939 instance=ExtResource("2_icv43")]
+script = ExtResource("5_uedr7")

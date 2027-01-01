@@ -30,7 +30,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	# keep track of area2d's entered
 	if area not in entered_areas: # use of "not in" was a syntax guess and it works! love gdscript actually
 		entered_areas.append(area)
-	a_button_sprite.set_visible(true)
+	a_button_sprite.show()
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	#print("Area entered: " + area.get_name())
@@ -39,4 +39,4 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 		entered_areas.erase(area)
 	# only hide button prompt if entered_areas in empty, meaning the player is not within any area2Ds
 	if entered_areas.size() == 0:
-		a_button_sprite.set_visible(false)
+		a_button_sprite.hide()

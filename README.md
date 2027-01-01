@@ -23,6 +23,10 @@ building assets found at https://styloo.itch.io/2d-village
 
 water well asset found at https://gillianrtm.weebly.com/pixel-art.html
 
+chair asset found at https://apple8orange.itch.io/cosy-office-chair
+
+speech bubble asset found at https://pooklea.itch.io/emote-speech-bubble-32p
+
 ### CURRENT TODO LIST
 - Make it so that items such as buildings, wells, etc are "registered" in some way to the tile they are currently on.
 
