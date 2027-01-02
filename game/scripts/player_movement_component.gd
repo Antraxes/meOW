@@ -86,7 +86,7 @@ func player_movement_key_press() -> void:
 			)
 	# only used for testing
 	elif Input.is_action_just_pressed("click"):
-		var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+		var mouse_pos: Vector2 = get_global_mouse_position()
 		var tile_pos: Vector2 = HelperFunctions.convert_pos_to_grid_cell(mouse_pos)
 		tile_pos = HelperFunctions.convert_grid_cell_to_pos(tile_pos) # this sets tile_pos to the origin of the tile (the top left)
 		$"..".position = tile_pos + GlobalConstants.HALF_TILE

@@ -2,12 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bl4biour3xreb" path="res://game/scripts/building.gd" id="1_cq6th"]
 [ext_resource type="Texture2D" uid="uid://d3qgf3pyyc0m2" path="res://assets/ui/SpeechBubble1.png" id="2_7nylb"]
+[ext_resource type="FontFile" uid="uid://c5ddl1yll8m3b" path="res://assets/fonts/PressStart2P-Regular.ttf" id="3_l3ljm"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gytba"]
 load_path = "res://.godot/imported/village0001.png-eb02ba59c984a1c6721ccf10edbed14b.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7nylb"]
 size = Vector2(14, 14)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fprfx"]
+font = ExtResource("3_l3ljm")
+font_size = 8
+font_color = Color(0, 0, 0, 1)
 
 [node name="Building" type="Area2D" unique_id=856540369]
 collision_layer = 2
@@ -32,3 +38,20 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_7nylb")
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 32)
+
+[node name="?Label" type="Label" parent="SpeechBubbleSprite" unique_id=290310268]
+offset_left = -4.0
+offset_top = -8.0
+offset_right = 12.0
+offset_bottom = 8.0
+text = "?"
+label_settings = SubResource("LabelSettings_fprfx")
+
+[node name="✓Label" type="Label" parent="SpeechBubbleSprite" unique_id=118355294]
+visible = false
+offset_left = -4.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 4.0
+text = "✓"
+label_settings = SubResource("LabelSettings_fprfx")
